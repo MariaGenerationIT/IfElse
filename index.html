@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roblox Python If Game — Условные операторы</title>
+<style>
+  :root {
+    --bg1: #7afcff;
+    --bg2: #ff7eb9;
+    --card: #ffffff;
+    --accent: #6c5ce7;
+  }
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), #feff9c, var(--bg2));
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222;
+  }
+  .game-container {
+    width: 92%;
+    max-width: 900px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo {
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffd166, #ff7eb9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--accent);
+  }
+  .meta {
+    margin-left: auto;
+    text-align: right;
+  }
+  .meta div {
+    font-size: 13px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .avatar {
+    background: linear-gradient(180deg, #ffd9f3, #ffd1a8);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar .face {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+  .bubble {
+    margin-top: 12px;
+    background: #fff5;
+    backdrop-filter: blur(2px);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .play-area {
+    background: linear-gradient(180deg, #f7fbff, #ffffff);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 220px;
+  }
+  .question {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  button.answer, button.start-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.12s;
+  }
+  button.answer:hover, button.start-btn:hover {
+    transform: scale(1.05);
+  }
+  button.answer[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .status {
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .score {
+    font-size: 18px;
+  }
+  .progress {
+    font-size: 14px;
+    color: #666;
+  }
+  #start-screen {
+    text-align: center;
+    padding: 40px;
+  }
+  #start-screen h2 {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <div class="game-container">
+    <div id="start-screen">
+      <h2>🎮 Roblox Python If Game 🎮</h2>
+      <p>Изучи все виды условных операторов Python через 15 заданий!</p>
+      <button class="start-btn" id="start-btn">Играть</button>
+    </div>
+
+    <div id="game-screen" style="display:none;">
+      <header>
+        <div class="logo">RBX</div>
+        <div>
+          <h1>Roblox Python If Game — Условные операторы</h1>
+          <div style="font-size:13px;color:#555">15 заданий: теория + практика · Баллы 0–10 за задание</div>
+        </div>
+        <div class="meta">
+          <div id="score">Очки: 0</div>
+          <div class="progress" id="progress">Задание 1 / 15</div>
+        </div>
+      </header>
+
+      <main>
+        <aside class="avatar">
+          <div class="face">🤖</div>
+          <div class="bubble" id="avatar-bubble">Привет! Готов проверить if-ы?</div>
+        </aside>
+
+        <section class="play-area">
+          <div class="question" id="question-container"></div>
+          <div class="answers" id="answers"></div>
+          <div class="status" id="status"></div>
+        </section>
+      </main>
+
+      <footer>
+        <div style="font-size:13px;color:#444">Сделано в стиле Roblox — ярко и дружелюбно</div>
+        <div style="font-size:13px;color:#444">Максимум: 150 баллов</div>
+      </footer>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {q: 'Что делает оператор if в Python?', a: ['Повторяет действие', 'Проверяет условие', 'Создаёт список'], correct: 1},
+  {q: 'Что вернёт выражение (5 > 3)?', a: ['True (истина)', 'False (ложь)', 'Ошибка'], correct: 0},
+  {q: 'Какое ключевое слово используется для альтернативы между условиями?', a: ['then', 'elif', 'or'], correct: 1},
+  {q: 'Что выведет код: if True:\n    print("Да")\nelse:\n    print("Нет")', a: ['Да', 'Нет', 'Ошибка'], correct: 0},
+  {q: 'Как проверить равенство двух чисел в Python?', a: ['x = y', 'x == y', 'x != y'], correct: 1},
+  {q: 'Что делает else в конструкции if/else?', a: ['Пропускает код', 'Выполняется, если условие ложно', 'Повторяет цикл'], correct: 1},
+  {q: 'Какой результат выполнится: if 2 < 1:\n    print("А")\nelse:\n    print("Б")', a: ['А', 'Б', 'Ошибка'], correct: 1},
+  {q: 'Что делает elif?', a: ['Продолжает проверку условий', 'Вызывает функцию', 'Останавливает программу'], correct: 0},
+  {q: 'Что выведет: if False:\n    print(1)\nelif True:\n    print(2)\nelse:\n    print(3)', a: ['1', '2', '3'], correct: 1},
+  {q: 'Какой тип ошибки возникает при неправильных отступах?', a: ['SyntaxError', 'IndentationError', 'TypeError'], correct: 1},
+  {q: 'Если x = 10, что выведет: if x == 10:\n    print("ok")\nelse:\n    print("no")', a: ['ok', 'no', 'ошибка'], correct: 0},
+  {q: 'Что означает оператор != ?', a: ['Равно', 'Не равно', 'Больше'], correct: 1},
+  {q: 'Что выведет: if 4 % 2 == 0:\n    print("чётное")\nelse:\n    print("нечётное")', a: ['чётное', 'нечётное', 'ошибка'], correct: 0},
+  {q: 'Что делает инструкция pass в Python?', a: ['Пропускает блок кода', 'Удаляет переменную', 'Повторяет цикл'], correct: 0},
+  {q: 'Что верно для последовательности if -> elif -> else?', a: ['Выполнится только один подходящий блок', 'Выполнятся все блоки', 'Ни один не выполнится'], correct: 0}
+];
+
+let current = 0;
+let score = 0;
+const qContainer = document.getElementById('question-container');
+const answersBox = document.getElementById('answers');
+const scoreEl = document.getElementById('score');
+const progressEl = document.getElementById('progress');
+const statusEl = document.getElementById('status');
+const avatarBubble = document.getElementById('avatar-bubble');
+
+function showQuestion() {
+  if (current >= questions.length) {
+    qContainer.innerText = '🎉 Игра окончена!';
+    answersBox.innerHTML = '';
+    statusEl.innerText = `Ваш результат: ${score} из 150 баллов.`;
+    avatarBubble.innerText = 'Отлично поработали!';
+    return;
+  }
+  const q = questions[current];
+  progressEl.innerText = `Задание ${current + 1} / ${questions.length}`;
+  qContainer.innerText = q.q;
+  answersBox.innerHTML = '';
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer';
+    btn.innerText = ans;
+    btn.onclick = () => checkAnswer(i);
+    answersBox.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  const q = questions[current];
+  Array.from(answersBox.children).forEach(b => (b.disabled = true));
+  if (index === q.correct) {
+    score += 10;
+    statusEl.innerText = '✅ Правильно!';
+    avatarBubble.innerText = 'Молодец!';
+  } else {
+    statusEl.innerText = `❌ Неверно! Правильный ответ: ${q.a[q.correct]}`;
+    avatarBubble.innerText = 'Ничего страшного, попробуем дальше!';
+  }
+  scoreEl.innerText = `Очки: ${score}`;
+  current++;
+  setTimeout(showQuestion, 1000);
+}
+
+// --- Новый функционал: стартовый экран ---
+const startBtn = document.getElementById('start-btn');
+startBtn.addEventListener('click', () => {
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  showQuestion();
+});
+</script>
+</body>
+</html>
